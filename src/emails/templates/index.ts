@@ -1,0 +1,1 @@
+export { newsletterConfirmationEmail } from './newsletter-confirmation';

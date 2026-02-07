@@ -1,0 +1,42 @@
+.brand {
+  display: flex;
+  align-items: center;
+}
+
+.brandLink {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  text-decoration: none;
+}
+
+.logoWrap {
+  display: flex;
+  align-items: center;
+}
+
+/* Descriptor / Tagline */
+.descriptor {
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+
+  color: rgba(127, 124, 175, 0.85); /* Signature Indigo, restrained */
+  line-height: 1.2;
+
+  max-width: 280px;
+}
+
+/* Accessibility */
+.brandLink:focus-visible {
+  outline: 2px solid #7F7CAF;
+  outline-offset: 4px;
+}
+
+/* Responsive restraint */
+@media (max-width: 768px) {
+  .descriptor {
+    display: none; /* mobile stays clean and authoritative */
+  }
+}

@@ -1,0 +1,44 @@
+/* src/app/components/system/Footer/Mobile/MobileFooterBrand.module.css */
+
+/* ======================================================
+   Mobile Footer Brand
+   ====================================================== */
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+
+  padding-top: 1.5rem;
+}
+
+/* ensure logo never looks cramped or tiny */
+.brand img {
+  display: block;
+  max-width: 140px;
+  height: auto;
+}
+
+/* ======================================================
+   Tagline
+   ====================================================== */
+
+.tagline {
+  margin-top: 0.75rem;
+  max-width: 280px;
+
+  font-size: 0.8rem;
+  line-height: 1.45;
+
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* ======================================================
+   Visual Balance
+   ====================================================== */
+
+/* subtle spacing harmony with CTA below */
+.brand + * {
+  margin-top: 1rem;
+}

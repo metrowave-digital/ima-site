@@ -1,0 +1,100 @@
+/* ======================================================
+   Mobile Actions — Campaign + Membership CTAs (IMA)
+   ====================================================== */
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* ======================================================
+   Primary Campaign Action
+   ====================================================== */
+
+.primaryAction {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  min-height: 48px;
+
+  padding: 0.85rem 1rem;
+
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+
+  color: #ffffff;
+  text-decoration: none;
+
+  background: linear-gradient(
+    180deg,
+    #7F7CAF 0%,
+    #4E3A73 100%
+  );
+
+  border-radius: 999px;
+
+  transition:
+    transform 160ms cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 160ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.primaryAction:hover,
+.primaryAction:focus-visible {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(127, 124, 175, 0.35);
+  outline: none;
+}
+
+/* ======================================================
+   Secondary Action (Membership / Dashboard)
+   ====================================================== */
+
+.secondaryAction {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  min-height: 44px;
+
+  padding: 0.7rem 1rem;
+
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+
+  color: #7F7CAF;
+  text-decoration: none;
+
+  background: transparent;
+  border: 1px solid rgba(127, 124, 175, 0.45);
+  border-radius: 999px;
+
+  transition:
+    background-color 160ms cubic-bezier(0.4, 0, 0.2, 1),
+    color 160ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.secondaryAction:hover,
+.secondaryAction:focus-visible {
+  background: rgba(127, 124, 175, 0.1);
+  color: #7F7CAF;
+  outline: none;
+}
+
+/* ======================================================
+   Reduced Motion
+   ====================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .primaryAction,
+  .secondaryAction {
+    transition: none;
+  }
+}

@@ -1,0 +1,49 @@
+/* src/app/components/system/Footer/FooterBrand/FooterBrand.module.css */
+
+/* ======================================================
+   Footer Brand (Desktop)
+   ====================================================== */
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  max-width: 320px;
+}
+
+/* ensure logo behaves consistently */
+.brand img {
+  display: block;
+  height: auto;
+  max-width: 100%;
+}
+
+/* ======================================================
+   Tagline
+   ====================================================== */
+
+.tagline {
+  margin-top: 0.85rem;
+
+  font-size: 0.85rem;
+  line-height: 1.55;
+
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* ======================================================
+   Responsive Refinement
+   ====================================================== */
+
+@media (max-width: 1024px) {
+  .brand {
+    max-width: 280px;
+  }
+}
+
+@media (max-width: 900px) {
+  .brand {
+    max-width: none;
+  }
+}

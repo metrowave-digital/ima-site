@@ -1,65 +1,59 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+// src/app/page.tsx
+
+import Image from 'next/image';
+import styles from './page.module.css';
+import { NewsletterForm } from './components/Forms/NewsletterForm/NewsletterForm';
 
 export default function Home() {
   return (
     <div className={styles.page}>
       <main className={styles.main}>
+        {/* Brand */}
         <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
+          src="/ima-logo.svg"
+          alt="Intercultural Media Alliance"
+          width={160}
+          height={56}
           priority
         />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.tsx file.</h1>
+
+        {/* Headline */}
+        <h1 className={styles.title}>
+          We’re Building What’s Next
+        </h1>
+
+        <p className={styles.copy}>
+          Intercultural Media Alliance is undergoing a comprehensive redesign
+          as we prepare to launch the next phase of our institutional programs,
+          platforms, and public offerings.
+        </p>
+{/* Status */}
+        <div className={styles.status}>
+          Redesign in Progress
+        </div>
+        {/* Soft Launch Window */}
+        <div className={styles.launchWindow}>
+          <span className={styles.launchLabel}>Soft Launch Window</span>
+          <span className={styles.launchDate}>February 2026</span>
+        </div>
+
+        {/* Festival Teaser */}
+        <section className={styles.festival}>
+          <h2>Nexus Festival</h2>
           <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
+            Our inaugural multidisciplinary festival will bring together
+            film, theatre, new media, live events, and cultural storytelling
+            from across communities and continents.
           </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+          <span className={styles.festivalTag}>
+            Launching 2028
+          </span>
+        </section>
+
+        {/* Newsletter / Interest Form */}
+        <section className={styles.newsletter}>
+          <NewsletterForm variant="default" />
+        </section>
       </main>
     </div>
   );

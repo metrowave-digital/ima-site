@@ -1,0 +1,23 @@
+/* FooterCTA.module.css */
+.cta {
+  background: linear-gradient(180deg, #7f7caf, #4e3a73);
+  padding: 2rem;
+  border-radius: 12px;
+}
+
+.cta h3 {
+  margin: 0 0 0.5rem;
+}
+
+.cta p {
+  margin-bottom: 1rem;
+  opacity: 0.9;
+}
+
+.button {
+  display: inline-block;
+  padding: 0.6rem 1.25rem;
+  background: #0b0d10;
+  border-radius: 999px;
+  font-weight: 600;
+}

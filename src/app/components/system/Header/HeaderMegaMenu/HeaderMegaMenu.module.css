@@ -1,0 +1,133 @@
+/* ======================================================
+   Header Mega Menu — Institutional Standard (IMA)
+   ====================================================== */
+
+.megaWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* ======================================================
+   Trigger
+   ====================================================== */
+
+.megaTrigger {
+  background: none;
+  border: none;
+  padding: 0;
+
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+
+  color: #F5F6F7; /* Archive White */
+  cursor: pointer;
+
+  transition: color 180ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.megaTrigger:hover,
+.megaTrigger[aria-expanded='true'] {
+  color: #7F7CAF; /* Signature Indigo */
+}
+
+.megaTrigger:focus-visible {
+  outline: none;
+  color: #7F7CAF;
+}
+
+/* ======================================================
+   Mega Menu Panel
+   ====================================================== */
+
+.megaMenu {
+  position: absolute;
+  top: calc(100% + 0.75rem);
+  left: 0;
+
+  min-width: 260px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+
+  padding: 0.75rem 0.5rem;
+
+  background: #0B0D10; /* Obsidian Black */
+  border: 1px solid rgba(127, 124, 175, 0.25);
+  border-radius: 0.5rem;
+
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+
+  z-index: 60;
+}
+
+/* ======================================================
+   Menu Items
+   ====================================================== */
+
+.megaItem {
+  display: block;
+  padding: 0.45rem 0.75rem;
+
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: none;
+
+  color: #F5F6F7;
+  text-decoration: none;
+  border-radius: 0.35rem;
+
+  transition:
+    background-color 180ms cubic-bezier(0.4, 0, 0.2, 1),
+    color 180ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.megaItem:hover {
+  background: rgba(127, 124, 175, 0.12);
+  color: #7F7CAF;
+}
+
+.megaItem:focus-visible {
+  outline: none;
+  background: rgba(127, 124, 175, 0.18);
+  color: #7F7CAF;
+}
+
+/* ======================================================
+   Reduced Motion
+   ====================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .megaTrigger,
+  .megaItem {
+    transition: none;
+  }
+}
+
+/* ======================================================
+   Hover Bridge (Invisible Interaction Zone)
+   ====================================================== */
+
+.megaWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* Invisible buffer connecting trigger to menu */
+.megaWrapper::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: -1rem;
+  right: -1rem;
+  height: 1.25rem; /* critical: bridges the gap */
+
+  /* Invisible but interactive */
+  background: transparent;
+}

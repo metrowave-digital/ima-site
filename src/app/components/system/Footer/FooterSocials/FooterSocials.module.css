@@ -1,0 +1,40 @@
+/* src/app/components/system/Footer/FooterSocials/FooterSocials.module.css */
+
+/* ======================================================
+   Footer Socials (Desktop)
+   ====================================================== */
+
+.socials {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.socials a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 36px;
+  height: 36px;
+
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.75);
+
+  transition:
+    background-color 160ms cubic-bezier(0.4, 0.0, 0.2, 1),
+    color 160ms cubic-bezier(0.4, 0.0, 0.2, 1);
+}
+
+@media (hover: hover) {
+  .socials a:hover {
+    background: rgba(127, 124, 175, 0.25); /* Signature Indigo wash */
+    color: #ffffff;
+  }
+}
+
+.socials a:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
