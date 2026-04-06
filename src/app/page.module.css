@@ -1,207 +1,326 @@
-/* src/app/page.module.css */
-
-/* ======================================================
-   Page Shell
-   ====================================================== */
+/* Color Palette Variables */
+:root {
+--bg-dark: #1B2021;
+--text-primary: #FBFAF8;
+--accent-purple: #7F7CAF;
+--accent-orange: #FFA400;
+--accent-rust: #942911;
+}
 
 .page {
-  min-height: 100vh;
-  background-color: #0b0d10;
-  color: #ffffff;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  padding: 2rem;
+min-height: 100vh;
+background-color: var(--bg-dark);
+color: var(--text-primary);
+display: flex;
+flex-direction: column;
 }
 
+@media (min-width: 1024px) {
+.page {
+flex-direction: row;
+}
+}
+
+/* Left Column Styling */
 .main {
-  max-width: 560px;
-  text-align: center;
-
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+flex: 1;
+padding: 2rem;
+display: flex;
+flex-direction: column;
+justify-content: center;
+position: relative;
+overflow: hidden;
 }
 
-/* ======================================================
-   Typography
-   ====================================================== */
+@media (min-width: 768px) {
+.main { padding: 4rem; }
+}
 
+@media (min-width: 1024px) {
+.main { padding: 6rem; }
+}
+
+.glow {
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+overflow: hidden;
+z-index: -1;
+opacity: 0.2;
+}
+
+.glowCircle {
+position: absolute;
+top: -20%;
+left: -10%;
+width: 70%;
+height: 70%;
+border-radius: 50%;
+background-color: var(--accent-purple);
+filter: blur(120px);
+}
+
+/* Branding */
+.brandWrapper {
+margin-bottom: 4rem;
+display: flex;
+align-items: center;
+gap: 0.75rem;
+}
+
+.logoCircle {
+width: 3rem;
+height: 3rem;
+border-radius: 50%;
+background-color: var(--text-primary);
+display: flex;
+align-items: center;
+justify-content: center;
+flex-shrink: 0;
+}
+
+.logoIcon {
+width: 1.5rem;
+height: 1.5rem;
+border: 4px solid var(--bg-dark);
+transform: rotate(45deg);
+}
+
+.brandName h2 {
+font-size: 1.25rem;
+font-weight: 800;
+text-transform: uppercase;
+line-height: 1;
+}
+
+.brandNameSecondary {
+color: var(--accent-purple);
+}
+
+/* Badges & Status */
+.statusBadge {
+display: inline-flex;
+align-items: center;
+gap: 0.5rem;
+background-color: var(--bg-dark);
+border: 1px solid rgba(255, 164, 0, 0.3);
+padding: 0.5rem 1rem;
+border-radius: 9999px;
+width: max-content;
+margin-bottom: 2rem;
+box-shadow: 0 0 15px rgba(255, 164, 0, 0.1);
+}
+
+.ping {
+position: relative;
+display: flex;
+height: 0.75rem;
+width: 0.75rem;
+}
+
+.pingAnimate {
+animation: ping 1s cubic-bezier(0, 0, 0.2, 1) infinite;
+position: absolute;
+height: 100%;
+width: 100%;
+border-radius: 50%;
+background-color: var(--accent-orange);
+opacity: 0.75;
+}
+
+.pingStatic {
+position: relative;
+height: 0.75rem;
+width: 0.75rem;
+border-radius: 50%;
+background-color: var(--accent-orange);
+}
+
+@keyframes ping {
+75%, 100% {
+transform: scale(2);
+opacity: 0;
+}
+}
+
+/* Typography */
 .title {
-  margin-top: 2rem;
-  margin-bottom: 1rem;
+font-size: 3rem;
+font-weight: 900;
+letter-spacing: -0.05em;
+margin-bottom: 1.5rem;
+line-height: 1.1;
+}
 
-  font-size: 2rem;
-  font-weight: 600;
-  line-height: 1.2;
+@media (min-width: 768px) { .title { font-size: 4rem; } }
+@media (min-width: 1024px) { .title { font-size: 4.5rem; } }
+
+.gradientText {
+background: linear-gradient(to right, var(--accent-orange), var(--accent-rust));
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
 }
 
 .copy {
-  font-size: 1rem;
-  line-height: 1.6;
-  opacity: 0.9;
+font-size: 1.125rem;
+color: rgba(251, 250, 248, 0.8);
+max-width: 32rem;
+line-height: 1.6;
+margin-bottom: 3rem;
+font-weight: 300;
 }
 
-/* ======================================================
-   Soft Launch Window
-   ====================================================== */
+/* Launch Window */
+.launchContainer {
+display: flex;
+align-items: center;
+gap: 1rem;
+border-left: 4px solid var(--accent-rust);
+padding-left: 1.5rem;
+padding-top: 0.5rem;
+padding-bottom: 0.5rem;
+}
 
-.launchWindow {
-  margin-top: 2rem;
-  padding: 1rem 1.25rem;
-
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.05);
-
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
+.calendarIconWrapper {
+background-color: rgba(148, 41, 17, 0.1);
+padding: 0.75rem;
+border-radius: 0.5rem;
 }
 
 .launchLabel {
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  opacity: 0.7;
+font-size: 0.875rem;
+color: var(--accent-purple);
+font-weight: 500;
+text-transform: uppercase;
+letter-spacing: 0.05em;
+margin-bottom: 0.25rem;
 }
 
 .launchDate {
-  font-size: 1.1rem;
-  font-weight: 600;
+font-size: 1.25rem;
+font-weight: 600;
 }
 
-/* ======================================================
-   Festival Teaser
-   ====================================================== */
-
-.festival {
-  margin-top: 2.5rem;
-  padding: 1.75rem 1.5rem;
-
-  border-radius: 16px;
-  background: linear-gradient(
-    180deg,
-    rgba(127, 124, 175, 0.18),
-    rgba(78, 58, 115, 0.12)
-  );
+/* Aside / Side Panel */
+.aside {
+width: 100%;
+background-color: var(--bg-dark);
+border-top: 1px solid rgba(127, 124, 175, 0.2);
+padding: 2rem;
+display: flex;
+flex-direction: column;
+justify-content: center;
+position: relative;
 }
 
-.festival h2 {
-  margin-bottom: 0.5rem;
-  font-size: 1.3rem;
+@media (min-width: 1024px) {
+.aside {
+width: 45%;
+border-top: 0;
+border-left: 1px solid rgba(127, 124, 175, 0.2);
+padding: 6rem;
+}
 }
 
-.festival p {
-  font-size: 0.95rem;
-  line-height: 1.55;
-  opacity: 0.9;
+/* Festival Card */
+.festivalCard {
+background-color: rgba(251, 250, 248, 0.05);
+border: 1px solid rgba(127, 124, 175, 0.3);
+border-radius: 1.5rem;
+padding: 2rem;
+margin-bottom: 2.5rem;
+backdrop-filter: blur(4px);
+transition: border-color 0.5s ease;
 }
 
-.festivalTag {
-  display: inline-block;
-  margin-top: 1rem;
-
-  padding: 0.35rem 0.75rem;
-  border-radius: 999px;
-
-  font-size: 0.7rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-
-  background: rgba(0, 0, 0, 0.5);
+.festivalCard:hover {
+border-color: rgba(127, 124, 175, 0.6);
 }
 
-/* ======================================================
-   Newsletter
-   ====================================================== */
-
-.newsletter {
-  margin-top: 2.5rem;
+.festivalHeader {
+display: flex;
+justify-content: space-between;
+align-items: flex-start;
+margin-bottom: 1.5rem;
 }
 
-.newsletter h3 {
-  font-size: 1.2rem;
-  margin-bottom: 0.5rem;
+.tag {
+background-color: rgba(127, 124, 175, 0.1);
+color: var(--accent-purple);
+font-size: 0.75rem;
+font-weight: 700;
+padding: 0.25rem 0.75rem;
+border-radius: 9999px;
+text-transform: uppercase;
+border: 1px solid rgba(127, 124, 175, 0.2);
 }
 
-.newsletter p {
-  font-size: 0.9rem;
-  opacity: 0.85;
+/* Form Styling */
+.formSection {
+position: relative;
 }
 
-.form {
-  margin-top: 1.25rem;
-
-  display: flex;
-  gap: 0.5rem;
+.formGroup {
+display: flex;
+flex-direction: column;
+gap: 0.75rem;
 }
 
-.form input {
-  flex: 1;
-  padding: 0.65rem 0.75rem;
-
-  border-radius: 8px;
-  border: none;
-
-  font-size: 0.9rem;
+@media (min-width: 640px) {
+.formGroup {
+flex-direction: row;
+}
 }
 
-.form button {
-  padding: 0.65rem 1rem;
-
-  border-radius: 8px;
-  border: none;
-
-  background: #7f7caf;
-  color: #ffffff;
-
-  font-size: 0.85rem;
-  font-weight: 600;
+.input {
+width: 100%;
+background-color: transparent;
+border: 1px solid rgba(127, 124, 175, 0.4);
+color: var(--text-primary);
+padding: 1rem 1.25rem;
+border-radius: 0.75rem;
+transition: all 0.3s ease;
 }
 
-.formNote {
-  margin-top: 0.75rem;
-  font-size: 0.75rem;
-  opacity: 0.6;
+.input:focus {
+outline: none;
+border-color: var(--accent-orange);
+box-shadow: 0 0 0 1px var(--accent-orange);
 }
 
-/* ======================================================
-   Status
-   ====================================================== */
-
-.status {
-  margin-top: 3rem;
-  padding: 0.5rem 1.25rem;
-
-  border-radius: 999px;
-  background: linear-gradient(
-    180deg,
-    rgba(127, 124, 175, 0.9),
-    rgba(78, 58, 115, 0.9)
-  );
-
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+.submitBtn {
+background-color: var(--accent-rust);
+color: var(--text-primary);
+padding: 1rem 2rem;
+border-radius: 0.75rem;
+font-weight: 700;
+border: none;
+cursor: pointer;
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 0.5rem;
+transition: all 0.3s ease;
+white-space: nowrap;
 }
 
-/* ======================================================
-   Responsive
-   ====================================================== */
+.submitBtn:hover {
+background-color: var(--accent-orange);
+color: var(--bg-dark);
+}
 
-@media (max-width: 480px) {
-  .title {
-    font-size: 1.6rem;
-  }
+.submitBtn:disabled {
+opacity: 0.5;
+cursor: not-allowed;
+}
 
-  .form {
-    flex-direction: column;
-  }
-
-  .form button {
-    width: 100%;
-  }
+.successMessage {
+position: absolute;
+bottom: -2rem;
+left: 0;
+font-size: 0.875rem;
+font-weight: 500;
+color: var(--accent-orange);
 }
