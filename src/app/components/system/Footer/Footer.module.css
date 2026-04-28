@@ -1,116 +1,46 @@
 /* src/app/components/system/Footer/Footer.module.css */
-
-/* ======================================================
-   Base Footer
-   ====================================================== */
-
 .footer {
-  background-color: #0b0d10; /* IMA Obsidian Black */
-  color: #ffffff;
-
-  padding: 4rem 2.5rem 2rem;
-  position: relative;
-  overflow: hidden;
+  background-color: var(--color-bg-secondary);
+  border-top: 1px solid var(--color-border-subtle);
+  width: 100%;
 }
 
-/* subtle cinematic depth */
-.footer::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(127, 124, 175, 0.06) 0%,
-    rgba(78, 58, 115, 0.04) 40%,
-    rgba(11, 13, 16, 0.9) 100%
-  );
-  pointer-events: none;
+.loadingSkeleton {
+  height: 400px;
+  background-color: var(--color-bg-secondary);
 }
 
-/* keep content above overlay */
-.footer > * {
-  position: relative;
-  z-index: 1;
+.container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
 }
-
-/* ======================================================
-   Desktop Footer
-   ====================================================== */
 
 .desktop {
+  display: none;
+}
+
+.mobile {
   display: block;
+}
+
+@media (min-width: 1024px) {
+  .desktop {
+    display: block;
+  }
+  .mobile {
+    display: none;
+  }
 }
 
 .top {
   display: grid;
-  grid-template-columns: minmax(220px, 1.2fr) minmax(320px, 2fr) minmax(260px, 1.2fr);
-  gap: 3rem;
-  align-items: start;
-
-  margin-bottom: 3.5rem;
+  grid-template-columns: 3fr 6fr 3fr;
+  gap: 4rem;
+  padding: 5rem 0;
 }
 
 .bottom {
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
-  padding-top: 1.75rem;
-}
-
-/* ======================================================
-   Mobile Footer Wrapper
-   ====================================================== */
-
-.mobile {
-  display: none;
-}
-
-/* ======================================================
-   Responsiveness
-   ====================================================== */
-
-@media (max-width: 1024px) {
-  .top {
-    grid-template-columns: 1fr 1.6fr 1fr;
-    gap: 2.5rem;
-  }
-}
-
-@media (max-width: 900px) {
-  .top {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-@media (max-width: 768px) {
-  .footer {
-    padding: 3rem 1.25rem 2rem;
-  }
-
-  .desktop {
-    display: none;
-  }
-
-  .mobile {
-    display: block;
-  }
-}
-
-/* ======================================================
-   Motion & Accessibility
-   ====================================================== */
-
-@media (prefers-reduced-motion: no-preference) {
-  .footer {
-    animation: footerFadeIn 480ms cubic-bezier(0.25, 0.8, 0.25, 1);
-  }
-}
-
-@keyframes footerFadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  padding: 2rem 0;
+  border-top: 1px solid var(--color-border-subtle);
 }

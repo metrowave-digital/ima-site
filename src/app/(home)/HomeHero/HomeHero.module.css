@@ -1,0 +1,246 @@
+/* src/app/(home)/HomeHero/HomeHero.module.css */
+
+.hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh; /* Modern mobile viewport height */
+  display: flex;
+  align-items: center;
+  padding-top: 80px; /* Account for fixed header */
+  overflow: hidden;
+  background-color: var(--color-bg-primary);
+}
+
+/* --- Atmospheric Backgrounds --- */
+.backgroundGlow {
+  position: absolute;
+  top: -15%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 140vw;
+  height: 100vh;
+  background: var(--gradient-accent-radial); /* Now uses the light-mode radial variable */
+  opacity: 0.8;
+  filter: blur(100px);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.backgroundOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(253, 253, 253, 0.2) 0%,
+    var(--color-bg-primary) 100%
+  );
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* --- Content Layout --- */
+.contentWrapper {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.content {
+  max-width: 860px;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* --- Typography & Elements --- */
+.eyebrowWrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  animation: fadeUp var(--motion-slow) var(--easing-standard) forwards;
+  opacity: 0;
+  animation-delay: 0.1s;
+}
+
+.eyebrowDot {
+  width: 8px;
+  height: 8px;
+  background: var(--color-accent-primary);
+  border-radius: 50%;
+  box-shadow: 0 0 12px rgba(42, 65, 255, 0.4);
+}
+
+.eyebrowText {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-weight: 700;
+  color: var(--color-text-secondary);
+}
+
+.heading {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--color-text-primary);
+  animation: fadeUp var(--motion-slow) var(--easing-standard) forwards;
+  opacity: 0;
+  animation-delay: 0.2s;
+}
+
+.desktopBreak {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .desktopBreak {
+    display: block;
+  }
+}
+
+.description {
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+  max-width: 680px;
+  animation: fadeUp var(--motion-slow) var(--easing-standard) forwards;
+  opacity: 0;
+  animation-delay: 0.3s;
+}
+
+/* --- Actions (Buttons) --- */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: 1rem;
+  animation: fadeUp var(--motion-slow) var(--easing-standard) forwards;
+  opacity: 0;
+  animation-delay: 0.4s;
+}
+
+.primaryBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  background-color: var(--color-text-primary);
+  color: var(--color-text-inverse); /* White text on dark button */
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+  padding: 1.1rem 2rem;
+  border-radius: 4px;
+  transition: all var(--motion-fast) var(--easing-standard);
+  text-decoration: none;
+}
+
+.primaryBtn:hover {
+  background-color: var(--color-accent-primary);
+  color: #ffffff;
+  box-shadow: 0 8px 24px rgba(42, 65, 255, 0.25);
+  transform: translateY(-2px);
+}
+
+.secondaryBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--color-text-primary);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+  padding: 1.1rem 2rem;
+  transition: all var(--motion-fast) var(--easing-standard);
+  cursor: pointer;
+  /* Background and border handled by global .glassCard utility in TSX */
+}
+
+.secondaryBtn:hover {
+  border-color: var(--color-accent-primary);
+  background-color: rgba(42, 65, 255, 0.05); /* Subtle blue tint on hover */
+  transform: translateY(-2px);
+}
+
+/* --- Metrics / Social Proof --- */
+.metrics {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  margin-top: 4rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--color-border-subtle);
+  animation: fadeUp var(--motion-slow) var(--easing-standard) forwards;
+  opacity: 0;
+  animation-delay: 0.5s;
+}
+
+.metric {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.metricValue {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.metricLabel {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.divider {
+  width: 1px;
+  height: 32px;
+  background-color: var(--color-border-subtle);
+}
+
+/* --- Entrance Animations --- */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+  .actions {
+    flex-direction: column;
+    width: 100%;
+  }
+  
+  .primaryBtn, .secondaryBtn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .metrics {
+    flex-wrap: wrap;
+    gap: 1.5rem;
+  }
+
+  .divider {
+    display: none;
+  }
+  
+  .metric {
+    width: 45%;
+  }
+}

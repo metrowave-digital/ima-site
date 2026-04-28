@@ -1,91 +1,49 @@
-/* ======================================================
-   Utility Bar — Institutional Support Rail (IMA)
-   ====================================================== */
-
+/* src/app/components/system/Header/UtilityBar/UtilityBar.module.css */
 .utilityBar {
-  width: 100%;
-  background: #0B0D10;
-  border-bottom: 1px solid rgba(127, 124, 175, 0.15);
+  background-color: var(--color-bg-tertiary); /* Soft light gray */
+  border-bottom: 1px solid var(--color-border-subtle);
+  padding: 0.65rem 0;
+  position: relative;
+  z-index: 50;
 }
 
-.utilityInner {
-  max-width: 1440px;
+.inner {
+  max-width: 1440px; 
   margin: 0 auto;
-
+  padding: 0 1.5rem;
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   align-items: center;
-  gap: 1rem;
-
-  padding: 0.35rem 1.5rem;
 }
-
-/* ======================================================
-   Announcement (Left)
-   ====================================================== */
 
 .announcement {
-  font-size: 0.6rem;
-  font-weight: 500;
-  letter-spacing: 0.12em;
+  font-size: 9px;
   text-transform: uppercase;
-
-  color: rgba(245, 246, 247, 0.75);
-  white-space: nowrap;
+  letter-spacing: 0.15em;
+  font-weight: 700;
+  color: var(--color-text-secondary);
 }
 
-.announcementLink {
-  color: #7F7CAF;
-  text-decoration: none;
-}
-
-.announcementLink:hover {
-  text-decoration: underline;
-}
-
-.announcementText {
-  color: rgba(245, 246, 247, 0.75);
-}
-
-/* ======================================================
-   Utility Links (Right)
-   ====================================================== */
-
-.utilityLinks {
-  display: flex;
-  align-items: center;
-  gap: 1.25rem;
-}
-
-.utilityLink {
-  font-size: 0.6rem;
-  font-weight: 500;
-  letter-spacing: 0.12em;
+.links {
+  display: none;
+  gap: 2rem;
+  font-size: 9px;
   text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-weight: 700;
+}
 
-  color: rgba(245, 246, 247, 0.75);
+.link {
+  color: var(--color-text-muted);
   text-decoration: none;
-
-  transition: color 160ms cubic-bezier(0.4, 0, 0.2, 1);
+  transition: color var(--motion-fast) var(--easing-standard);
 }
 
-.utilityLink:hover,
-.utilityLink:focus-visible {
-  color: #7F7CAF;
-  outline: none;
+.link:hover {
+  color: var(--color-accent-primary);
 }
 
-/* ======================================================
-   Responsive Restraint
-   ====================================================== */
-
-@media (max-width: 768px) {
-  .utilityInner {
-    flex-direction: column;
-    gap: 0.4rem;
-  }
-
-  .announcement {
-    text-align: center;
-  }
+@media (min-width: 768px) {
+  .inner { justify-content: space-between; }
+  .links { display: flex; }
 }

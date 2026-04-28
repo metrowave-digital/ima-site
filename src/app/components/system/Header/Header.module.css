@@ -1,104 +1,73 @@
-/* ======================================================
-   Header Shell — Institutional Standard (IMA)
-   ====================================================== */
+/* src/app/components/system/Header/Header.module.css */
 
-.header {
-  position: sticky;
+.headerWrapper {
+  position: fixed;
   top: 0;
-  z-index: 100;
-
-  width: 100%;
-  background: #0B0D10;
-  border-bottom: 1px solid rgba(127, 124, 175, 0.18);
-
-  padding-top: env(safe-area-inset-top);
-
-  transition:
-    transform 320ms cubic-bezier(0.4, 0, 0.2, 1),
-    box-shadow 240ms cubic-bezier(0.4, 0, 0.2, 1),
-    background-color 240ms cubic-bezier(0.4, 0, 0.2, 1);
+  left: 0;
+  right: 0; /* Safer than width: 100% to prevent horizontal scrolling */
+  z-index: 90; /* Elevated to ensure it never gets trapped under hero elements */
+  transition: transform var(--motion-slow) var(--easing-standard);
+  display: none; /* Handled by media query below */
 }
 
-.inner {
-  max-width: 1440px;
-  margin: 0 auto;
-
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-
-  padding: 0.85rem 1.5rem;
-
-  transition: padding 240ms cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-/* Shrink */
-.shrunk {
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
-}
-
-.shrunk .inner {
-  padding: 0.45rem 1.5rem;
-}
-
-/* Hide on scroll down */
-.hidden {
-  transform: translateY(-100%);
-}
-
-/* ======================================================
-   Desktop / Mobile Visibility
-   ====================================================== */
-
-.desktopOnly {
-  display: flex;
-  align-items: center;
-}
-
-.mobileOnly {
-  display: none;
-}
-
-/* ======================================================
-   Responsive
-   ====================================================== */
-
-@media (max-width: 1024px) {
-  .desktopOnly {
-    display: none;
-  }
-
-  .mobileOnly {
+@media (min-width: 1024px) {
+  .headerWrapper {
     display: block;
   }
 }
 
-/* ======================================================
-   Reduced Motion
-   ====================================================== */
-
-@media (prefers-reduced-motion: reduce) {
-  .header,
-  .inner {
-    transition: none;
-  }
-
-  .hidden {
-    transform: none;
-  }
+.headerHidden {
+  transform: translateY(-100%);
 }
 
-/* ======================================================
-   Desktop Header Visibility Control
-   ====================================================== */
-
-.header {
-  display: block;
+.headerMain {
+  width: 100%;
+  transition: all var(--motion-slow) var(--easing-standard);
+  border-bottom: 1px solid transparent;
 }
 
-/* Hide desktop header on mobile */
-@media (max-width: 1024px) {
-  .header {
-    display: none;
+/* --- State: At the top of the page --- */
+.headerTop {
+  background-color: transparent;
+  padding: 1.25rem 0; /* Optimized for optical vertical centering */
+}
+
+/* --- State: Scrolled down (Shrunk) --- */
+.headerShrunk {
+  /* Background and blur are injected via the 'glassHeader' global utility */
+  padding: 0.85rem 0; /* Tighter padding for the sticky state */
+}
+
+/* --- Layout --- */
+.inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 2rem; /* Expanded from 1.5rem to perfectly align with the Hero grid */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.leftGroup {
+  display: flex;
+  align-items: center;
+  gap: 3.5rem; /* Expanded gap to give the Brand and Nav distinct visual breathing room */
+}
+
+.rightGroup {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+/* --- Desktop Nav Visibility --- */
+.desktopOnly {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .desktopOnly {
+    display: flex;
+    align-items: center;
   }
 }

@@ -1,87 +1,46 @@
+/* src/app/components/system/Header/HeaderActions/HeaderActions.module.css */
 .actions {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 1.5rem;
 }
 
-/* Base Button */
-.actionBtn {
-  position: relative;
+.btn {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 4px;
+  transition: all var(--motion-medium) var(--easing-standard);
+  padding: 0.6rem 1.5rem;
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-
-  padding: 0.6rem 1.1rem;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-
-  border-radius: 999px;
-  text-decoration: none;
-  white-space: nowrap;
-
-  transition:
-    background-color 240ms cubic-bezier(0.4, 0, 0.2, 1),
-    color 240ms cubic-bezier(0.4, 0, 0.2, 1),
-    border-color 240ms cubic-bezier(0.4, 0, 0.2, 1),
-    transform 180ms cubic-bezier(0.4, 0, 0.2, 1);
+  justify-content: center;
 }
 
-/* PRIMARY CTA — Signature Indigo */
+.outline {
+  background-color: transparent;
+  color: var(--color-text-secondary);
+  border: 1px solid var(--color-border-subtle);
+}
+
+.outline:hover {
+  color: var(--color-text-primary);
+  border-color: var(--color-text-primary);
+  background-color: rgba(0, 0, 0, 0.02);
+}
+
 .primary {
-  background: linear-gradient(
-    180deg,
-    #7F7CAF 0%,
-    #4E3A73 100%
-  );
-  color: #ffffff;
-  border: 1px solid transparent;
+  background-color: var(--color-text-primary);
+  color: var(--color-text-inverse);
+  border: 1px solid var(--color-text-primary);
 }
 
 .primary:hover {
+  background-color: var(--color-accent-primary);
+  border-color: var(--color-accent-primary);
+  color: #ffffff;
+  box-shadow: 0 8px 24px rgba(42, 65, 255, 0.2);
   transform: translateY(-1px);
-}
-
-.primary:focus-visible {
-  outline: 2px solid #7F7CAF;
-  outline-offset: 2px;
-}
-
-/* CTA Icon */
-.icon {
-  font-size: 0.85rem;
-  transition: transform 240ms cubic-bezier(0.25, 0.8, 0.25, 1);
-}
-
-.primary:hover .icon {
-  transform: translateX(2px);
-}
-
-/* MEMBERSHIP — Prestige Outline */
-.member {
-  background: transparent;
-  color: #7F7CAF;
-  border: 1px solid rgba(127, 124, 175, 0.45);
-}
-
-.member:hover {
-  background: rgba(127, 124, 175, 0.08);
-}
-
-.member:focus-visible {
-  outline: 2px solid #7F7CAF;
-  outline-offset: 2px;
-}
-
-/* RESPONSIVE: collapse to icon-forward on small screens */
-@media (max-width: 768px) {
-  .actions {
-    gap: 0.5rem;
-  }
-
-  .actionBtn {
-    padding: 0.55rem 0.9rem;
-    font-size: 0.7rem;
-  }
 }

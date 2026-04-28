@@ -1,40 +1,26 @@
 /* src/app/components/system/Footer/FooterSocials/FooterSocials.module.css */
-
-/* ======================================================
-   Footer Socials (Desktop)
-   ====================================================== */
-
 .socials {
   display: flex;
-  gap: 0.75rem;
-  margin-top: 1.25rem;
+  align-items: center;
+  gap: 1rem;
 }
 
-.socials a {
-  display: inline-flex;
+.iconLink {
+  color: var(--color-text-muted);
+  display: flex;
   align-items: center;
   justify-content: center;
-
-  width: 36px;
-  height: 36px;
-
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.06);
-  color: rgba(255, 255, 255, 0.75);
-
-  transition:
-    background-color 160ms cubic-bezier(0.4, 0.0, 0.2, 1),
-    color 160ms cubic-bezier(0.4, 0.0, 0.2, 1);
+  padding: 0.5rem;
+  border-radius: 50%;
+  background-color: var(--color-bg-tertiary);
+  transition: all var(--motion-fast) var(--easing-standard);
+  border: 1px solid var(--color-border-subtle);
 }
 
-@media (hover: hover) {
-  .socials a:hover {
-    background: rgba(127, 124, 175, 0.25); /* Signature Indigo wash */
-    color: #ffffff;
-  }
-}
-
-.socials a:focus-visible {
-  outline: 2px solid #ffffff;
-  outline-offset: 2px;
+.iconLink:hover {
+  color: #ffffff;
+  background-color: var(--color-accent-primary);
+  border-color: var(--color-accent-primary);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(42, 65, 255, 0.2);
 }

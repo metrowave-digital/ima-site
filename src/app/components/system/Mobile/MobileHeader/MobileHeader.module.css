@@ -1,92 +1,58 @@
-/* ======================================================
-   Mobile Header — Sticky Brand Bar (IMA)
-   ====================================================== */
+/* src/app/components/system/Mobile/MobileHeader/MobileHeader.module.css */
+.mobileWrapper {
+  display: block;
+}
+
+@media (min-width: 1024px) {
+  .mobileWrapper {
+    display: none;
+  }
+}
 
 .mobileHeader {
-  position: sticky;
+  position: fixed;
   top: 0;
-  z-index: 110;
-
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-
+  left: 0;
   width: 100%;
-
-  padding:
-    calc(0.75rem + env(safe-area-inset-top))
-    1.25rem
-    0.75rem;
-
-  background: #0B0D10;
-  border-bottom: 1px solid rgba(127, 124, 175, 0.18);
-
-  transition:
-    transform 260ms cubic-bezier(0.4, 0, 0.2, 1),
-    padding 240ms cubic-bezier(0.4, 0, 0.2, 1),
-    box-shadow 240ms cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 40;
+  transition: transform var(--motion-slow) var(--easing-standard), background-color var(--motion-slow) ease, backdrop-filter var(--motion-slow) ease;
+  border-bottom: 1px solid transparent;
 }
 
-/* Shrunk state (scroll) */
-.shrunk {
-  padding:
-    calc(0.45rem + env(safe-area-inset-top))
-    1.25rem
-    0.45rem;
-
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
-}
-
-/* Hide on scroll down */
 .hidden {
   transform: translateY(-100%);
 }
 
-/* ======================================================
-   Menu Button
-   ====================================================== */
+.top {
+  background-color: transparent;
+  padding: 1.25rem 0;
+}
 
-.menuButton {
+.shrunk {
+  /* Background/Blur injected via the 'glassHeader' global class */
+  padding: 1rem 0;
+}
+
+.inner {
+  padding: 0 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.hamburger {
   background: none;
   border: none;
-
-  color: #F5F6F7;
+  color: var(--color-text-primary);
   cursor: pointer;
-
-  padding: 0.4rem;
-
+  padding: 0.5rem;
+  margin-right: -0.5rem; 
   display: flex;
   align-items: center;
   justify-content: center;
+  transition: color var(--motion-fast) var(--easing-standard);
 }
 
-.menuButton:hover,
-.menuButton:focus-visible {
-  color: #7F7CAF;
-  outline: none;
-}
-
-/* ======================================================
-   Reduced Motion
-   ====================================================== */
-
-@media (prefers-reduced-motion: reduce) {
-  .mobileHeader {
-    transition: none;
-  }
-}
-
-/* ======================================================
-   Mobile Header Visibility Control
-   ====================================================== */
-
-.mobileHeader {
-  display: none;
-}
-
-/* Show mobile header only on mobile */
-@media (max-width: 1024px) {
-  .mobileHeader {
-    display: flex;
-  }
+.hamburger:hover {
+  color: var(--color-accent-primary);
 }

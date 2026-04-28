@@ -1,21 +1,29 @@
-// src/app/components/system/Footer/FooterNav.tsx
-
+// src/app/components/system/Footer/FooterNav/FooterNav.tsx
 import Link from 'next/link';
-import { FOOTER_NAV } from '../../config/navigationConfig';
+import { FooterColumn } from '@/services/footernav.api';
 import styles from './FooterNav.module.css';
 
-export function FooterNav() {
+interface FooterNavProps {
+  columns: FooterColumn[];
+}
+
+export function FooterNav({ columns }: FooterNavProps) {
   return (
     <nav className={styles.nav} aria-label="Footer navigation">
-      {FOOTER_NAV.map(section => (
-        <div key={section.title} className={styles.section}>
-          <h4>{section.title}</h4>
-          <ul>
-            {section.items.map(item => (
-              <li key={item.label}>
-                <Link href={item.href!}>{item.label}</Link>
-              </li>
-            ))}
+      {columns.map((column) => (
+        <div key={column.id} className={styles.section}>
+          <h4 className={styles.heading}>{column.title}</h4>
+          <ul className={styles.list}>
+            {column.links.map((item) => {
+              const targetProps = item.newTab ? { target: '_blank', rel: 'noopener noreferrer' } : {};
+              return (
+                <li key={item.id}>
+                  <Link href={item.url} className={styles.link} {...targetProps}>
+                    {item.label}
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         </div>
       ))}

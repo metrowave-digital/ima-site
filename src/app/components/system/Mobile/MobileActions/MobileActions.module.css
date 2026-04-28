@@ -1,100 +1,44 @@
-/* ======================================================
-   Mobile Actions — Campaign + Membership CTAs (IMA)
-   ====================================================== */
-
+/* src/app/components/system/Mobile/MobileActions/MobileActions.module.css */
 .actions {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 1rem;
+  width: 100%;
 }
 
-/* ======================================================
-   Primary Campaign Action
-   ====================================================== */
-
-.primaryAction {
+.btn {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 4px;
+  transition: all var(--motion-fast) var(--easing-standard);
+  padding: 1.1rem; 
   display: flex;
   align-items: center;
   justify-content: center;
-
   width: 100%;
-  min-height: 48px;
+}
 
-  padding: 0.85rem 1rem;
+.outline {
+  background-color: transparent;
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border-subtle);
+}
 
-  font-size: 0.85rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+.outline:hover {
+  background-color: rgba(0,0,0,0.03);
+}
 
+.primary {
+  background-color: var(--color-text-primary);
+  color: var(--color-text-inverse);
+  border: 1px solid var(--color-text-primary);
+}
+
+.primary:hover {
+  background-color: var(--color-accent-primary);
+  border-color: var(--color-accent-primary);
   color: #ffffff;
-  text-decoration: none;
-
-  background: linear-gradient(
-    180deg,
-    #7F7CAF 0%,
-    #4E3A73 100%
-  );
-
-  border-radius: 999px;
-
-  transition:
-    transform 160ms cubic-bezier(0.4, 0, 0.2, 1),
-    box-shadow 160ms cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.primaryAction:hover,
-.primaryAction:focus-visible {
-  transform: translateY(-1px);
-  box-shadow: 0 8px 18px rgba(127, 124, 175, 0.35);
-  outline: none;
-}
-
-/* ======================================================
-   Secondary Action (Membership / Dashboard)
-   ====================================================== */
-
-.secondaryAction {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  width: 100%;
-  min-height: 44px;
-
-  padding: 0.7rem 1rem;
-
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-
-  color: #7F7CAF;
-  text-decoration: none;
-
-  background: transparent;
-  border: 1px solid rgba(127, 124, 175, 0.45);
-  border-radius: 999px;
-
-  transition:
-    background-color 160ms cubic-bezier(0.4, 0, 0.2, 1),
-    color 160ms cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.secondaryAction:hover,
-.secondaryAction:focus-visible {
-  background: rgba(127, 124, 175, 0.1);
-  color: #7F7CAF;
-  outline: none;
-}
-
-/* ======================================================
-   Reduced Motion
-   ====================================================== */
-
-@media (prefers-reduced-motion: reduce) {
-  .primaryAction,
-  .secondaryAction {
-    transition: none;
-  }
 }

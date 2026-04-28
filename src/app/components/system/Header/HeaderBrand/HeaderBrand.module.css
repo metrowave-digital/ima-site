@@ -1,42 +1,57 @@
-.brand {
+/* src/app/components/system/Header/HeaderBrand/HeaderBrand.module.css */
+.brandContainer {
   display: flex;
   align-items: center;
+  gap: 1.5rem;
+}
+
+.hamburgerBtn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--color-text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+  margin-left: -0.5rem;
+  transition: color var(--motion-fast) var(--easing-standard);
+}
+
+.hamburgerBtn:hover {
+  color: var(--color-accent-primary);
 }
 
 .brandLink {
   display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
+  align-items: center;
+  gap: 0.75rem;
   text-decoration: none;
 }
 
-.logoWrap {
-  display: flex;
-  align-items: center;
+.logoDot {
+  width: 1.25rem;
+  height: 1.25rem;
+  background: var(--gradient-accent-primary);
+  border-radius: 50%;
+  box-shadow: 0 4px 12px rgba(42, 65, 255, 0.3);
 }
 
-/* Descriptor / Tagline */
-.descriptor {
-  font-size: 0.65rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
+.logoText {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.05em;
   text-transform: uppercase;
-
-  color: rgba(127, 124, 175, 0.85); /* Signature Indigo, restrained */
-  line-height: 1.2;
-
-  max-width: 280px;
+  color: var(--color-text-primary);
 }
 
-/* Accessibility */
-.brandLink:focus-visible {
-  outline: 2px solid #7F7CAF;
-  outline-offset: 4px;
+.divider {
+  width: 1px;
+  height: 24px;
+  background-color: var(--color-border-subtle);
+  display: none;
 }
 
-/* Responsive restraint */
-@media (max-width: 768px) {
-  .descriptor {
-    display: none; /* mobile stays clean and authoritative */
-  }
+@media (min-width: 1024px) {
+  .divider { display: block; }
 }

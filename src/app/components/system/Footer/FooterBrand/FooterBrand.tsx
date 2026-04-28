@@ -1,24 +1,25 @@
-// src/app/components/system/Footer/FooterBrand.tsx
-
+// src/app/components/system/Footer/FooterBrand/FooterBrand.tsx
 import Image from 'next/image';
-import styles from './FooterBrand.module.css';
 import { FooterSocials } from '../FooterSocials/FooterSocials';
+import { SocialLink } from '@/services/footernav.api';
+import styles from './FooterBrand.module.css';
 
-export function FooterBrand() {
+interface FooterBrandProps {
+  socialLinks: SocialLink[];
+}
+
+export function FooterBrand({ socialLinks }: FooterBrandProps) {
   return (
     <div className={styles.brand}>
-      <Image
-        src="/ima-logo.svg"
-        alt="Intercultural Media Alliance"
-        width={140}
-        height={48}
-        priority
-      />
+      {/* Fallback to text if SVG is missing, but assuming you have it */}
+      <div className={styles.logoWrapper}>
+        <span className="gradientText" style={{ fontSize: '24px', fontWeight: 800, letterSpacing: '0.1em' }}>IMA</span>
+      </div>
       <p className={styles.tagline}>
         A global intercultural media institution advancing education,
         excellence, and legacy.
       </p>
-      <FooterSocials/>
+      <FooterSocials links={socialLinks} />
     </div>
   );
 }

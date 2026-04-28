@@ -1,17 +1,23 @@
-// src/app/components/system/Footer/Mobile/MobileFooter.tsx
-
+// src/app/components/system/Mobile/MobileFooter/MobileFooter.tsx
+import { FooterData } from '@/services/footernav.api';
 import { MobileFooterBrand } from './MobileFooterBrand';
 import { MobileFooterCTA } from './MobileFooterCTA';
 import { MobileLegal } from './MobileLegal';
+import { MobileFooterNav } from './MobileFooterNav'; /* New component so mobile users can navigate */
 
 import styles from './MobileFooter.module.css';
 
-export function MobileFooter() {
+interface MobileFooterProps {
+  data: FooterData;
+}
+
+export function MobileFooter({ data }: MobileFooterProps) {
   return (
-    <footer className={styles.footer} role="contentinfo">
-      <MobileFooterBrand />
+    <div className={styles.wrapper}>
       <MobileFooterCTA />
-      <MobileLegal />
-    </footer>
+      <MobileFooterNav columns={data.columns} />
+      <MobileFooterBrand socialLinks={data.socialLinks} />
+      <MobileLegal links={data.bottomLegalLinks} />
+    </div>
   );
 }

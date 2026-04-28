@@ -1,43 +1,33 @@
+// Header.tsx
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-
 import UtilityBar from './UtilityBar/UtilityBar';
-
 import HeaderBrand from './HeaderBrand/HeaderBrand';
 import HeaderNav from './HeaderNav/HeaderNav';
 import HeaderActions from './HeaderActions/HeaderActions';
-
-import MobileHeader from '../Mobile/MobileHeader/MobileHeader';
-import MobileNav from '../Mobile/MobileNav/MobileNav';
-import MobileActions from '../Mobile/MobileActions/MobileActions';
-import MobileDrawer from '../Mobile/MobileDrawer/MobileDrawer';
-
+import SideMenu from './SideMenu/SideMenu';
 import styles from './Header.module.css';
 
 export default function Header() {
-  const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isShrunk, setIsShrunk] = useState(false);
   const [isHidden, setIsHidden] = useState(false);
-
+  
   const lastScrollY = useRef(0);
   const ticking = useRef(false);
 
-  /* -------------------------------------------
-     Scroll behavior (batched for performance)
-  ------------------------------------------- */
   useEffect(() => {
-    const onScroll = () => {
+    const handleScroll = () => {
       if (ticking.current) return;
-
       ticking.current = true;
 
       window.requestAnimationFrame(() => {
         const currentY = window.scrollY;
-
-        setIsShrunk(currentY > 24);
-
-        if (currentY > lastScrollY.current && currentY > 80) {
+        
+        setIsShrunk(currentY > 32);
+        
+        if (currentY > lastScrollY.current && currentY > 100 && !isMenuOpen) {
           setIsHidden(true);
         } else {
           setIsHidden(false);
@@ -48,74 +38,35 @@ export default function Header() {
       });
     };
 
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
-  /* -------------------------------------------
-     Mobile menu open (haptic + safe)
-  ------------------------------------------- */
-  function openMobileMenu() {
-    if (navigator.vibrate) {
-      navigator.vibrate(10);
-    }
-    setMobileNavOpen(true);
-  }
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [isMenuOpen]);
 
   return (
     <>
-      <UtilityBar />
+      <div className={`${styles.headerWrapper} ${isHidden ? styles.headerHidden : ''}`}>
+        <UtilityBar />
+        
+        <header 
+          className={`${styles.headerMain} ${isShrunk ? `glassHeader ${styles.headerShrunk}` : styles.headerTop}`} 
+          role="banner"
+        >
+          <div className={styles.inner}>
+            <div className={styles.leftGroup}>
+              <HeaderBrand onMenuToggle={() => setIsMenuOpen(true)} />
+              <div className={styles.desktopOnly}>
+                <HeaderNav />
+              </div>
+            </div>
 
-      {/* Desktop Header */}
-      <header
-  className={[
-    styles.header,
-    isHidden && 'headerHidden'
-      ? 'headerGlassBase'
-      : isShrunk
-      ? 'headerGlassElevated'
-      : 'headerGlassSoft',
-  ]
-    .filter(Boolean)
-    .join(' ')}
-  role="banner"
->
-        <div className={styles.inner}>
-          <div className={styles.desktopOnly}>
-            <HeaderBrand />
+            <div className={styles.rightGroup}>
+              <HeaderActions />
+            </div>
           </div>
+        </header>
+      </div>
 
-          <div className={styles.desktopOnly}>
-            <HeaderNav />
-          </div>
-
-          <div className={styles.desktopOnly}>
-            <HeaderActions />
-          </div>
-        </div>
-      </header>
-
-      {/* Mobile Header */}
-      <MobileHeader
-        isShrunk={isShrunk}
-        isHidden={isHidden}
-        onMenuOpen={openMobileMenu}
-        aria-controls="mobile-navigation"
-        aria-expanded={mobileNavOpen}
-      />
-
-      {/* Mobile Drawer */}
-      <MobileDrawer
-  open={mobileNavOpen}
-  onClose={() => setMobileNavOpen(false)}
-  title="Menu"
-  position="bottom"
-  enableSwipeToClose
-  closeOnRouteChange
->
-  <MobileNav />
-  <MobileActions />
-</MobileDrawer>
+      <SideMenu isOpen={isMenuOpen} onClose={() => setIsMenuOpen(false)} />
     </>
   );
 }

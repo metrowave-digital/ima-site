@@ -1,8 +1,10 @@
+// src/app/layout.tsx
 import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
 import './globals.css';
 
 import Header from './components/system/Header/Header';
+import MobileHeader from './components/system/Mobile/MobileHeader/MobileHeader';
 import Footer from './components/system/Footer/Footer';
 
 /* ======================================================
@@ -55,18 +57,19 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={`${geistSans.variable} ${geistMono.variable}`}>
-        {/* Global chrome */}
+        {/* Global Chrome 
+          Note: Components handle their own Desktop/Mobile 
+          visibility internally via CSS Media Queries 
+        */}
         <Header />
+        <MobileHeader />
 
         {/* App content */}
         <main id="main-content">
           {children}
         </main>
 
-        {/* Desktop Footer */}
-        <div className="hidden md:block">
-          <Footer />
-        </div>
+        <Footer />
       </body>
     </html>
   );

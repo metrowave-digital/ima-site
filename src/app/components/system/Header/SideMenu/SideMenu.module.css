@@ -1,0 +1,112 @@
+/* src/app/components/system/Header/SideMenu/SideMenu.module.css */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.2); /* Lighter overlay for light mode */
+  backdrop-filter: blur(4px);
+  z-index: 100;
+  opacity: 0;
+  visibility: hidden;
+  transition: all var(--motion-slow) var(--easing-standard);
+}
+
+.overlayOpen {
+  opacity: 1;
+  visibility: visible;
+}
+
+.drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  max-width: 480px;
+  height: 100vh;
+  z-index: 101;
+  transform: translateX(-100%);
+  transition: transform var(--motion-slow) var(--easing-standard);
+  display: flex;
+  flex-direction: column;
+  box-shadow: 20px 0 40px rgba(0,0,0,0.08); /* Softened shadow */
+}
+
+.drawerOpen {
+  transform: translateX(0);
+}
+
+.header {
+  padding: 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.title {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.closeBtn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--color-text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+  transition: transform var(--motion-fast) var(--easing-standard), color var(--motion-fast) var(--easing-standard);
+}
+
+.closeBtn:hover {
+  transform: rotate(90deg);
+  color: var(--color-accent-primary);
+}
+
+.content {
+  padding: 2rem;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.menuSection {
+  margin-bottom: 3rem;
+}
+
+.sectionTitle {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+  color: var(--color-text-muted);
+  margin-bottom: 1.5rem;
+  display: block;
+}
+
+.linkList {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.subLink {
+  font-size: 1.25rem;
+  font-weight: 400;
+  color: var(--color-text-primary);
+  text-decoration: none;
+  transition: color var(--motion-fast) var(--easing-standard), transform var(--motion-fast) var(--easing-standard);
+  display: inline-block;
+  transform-origin: left;
+}
+
+.subLink:hover {
+  color: var(--color-accent-primary);
+  transform: translateX(4px);
+}

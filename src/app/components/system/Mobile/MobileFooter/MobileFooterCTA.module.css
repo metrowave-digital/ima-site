@@ -1,83 +1,41 @@
-/* src/app/components/system/Mobile/MobileFooterCTA.module.css */
-
-/* ======================================================
-   Mobile Footer CTA
-   ====================================================== */
-
+/* src/app/components/system/Mobile/MobileFooterCTA/MobileFooterCTA.module.css */
 .cta {
-  margin-top: 2rem;
-  padding: 1.5rem 1.25rem;
-  border-radius: 16px;
-
-  background: linear-gradient(
-    180deg,
-    #7f7caf 0%,
-    #4e3a73 100%
-  );
-
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   text-align: center;
+  gap: 1.5rem;
+  padding: 2.5rem 1.5rem;
+  background: var(--color-bg-tertiary);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 12px;
 }
 
-/* ======================================================
-   Typography
-   ====================================================== */
-
 .heading {
-  margin: 0 0 0.5rem;
-  font-size: 1rem;
-  font-weight: 600;
+  font-size: var(--text-xl);
+  color: var(--color-text-primary);
   line-height: 1.25;
 }
 
 .copy {
-  margin: 0 0 1.25rem;
-  font-size: 0.85rem;
-  line-height: 1.45;
-  opacity: 0.9;
+  font-size: var(--text-md);
+  color: var(--color-text-secondary);
 }
-
-/* ======================================================
-   Primary Action
-   ====================================================== */
 
 .button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
+  background-color: var(--color-text-primary);
+  color: var(--color-text-inverse);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+  padding: 1.1rem 3rem;
+  border-radius: 4px;
+  text-decoration: none;
   width: 100%;
-  min-height: 44px; /* mobile accessibility target */
-  padding: 0.75rem 1rem;
-
-  background-color: #0b0d10;
-  color: #ffffff;
-
-  border-radius: 999px;
-
-  font-size: 0.9rem;
-  font-weight: 600;
-  text-align: center;
-
-  transition:
-    opacity 160ms cubic-bezier(0.4, 0.0, 0.2, 1),
-    transform 160ms cubic-bezier(0.4, 0.0, 0.2, 1);
+  transition: background-color var(--motion-fast) var(--easing-standard);
 }
 
-/* Mobile-first interaction states */
-.button:active {
-  transform: scale(0.98);
-  opacity: 0.95;
-}
-
-/* Keyboard accessibility */
-.button:focus-visible {
-  outline: 2px solid #ffffff;
-  outline-offset: 2px;
-}
-
-/* Avoid hover theatrics on touch devices */
-@media (hover: hover) {
-  .button:hover {
-    opacity: 0.95;
-  }
+.button:hover {
+  background-color: var(--color-accent-primary);
 }

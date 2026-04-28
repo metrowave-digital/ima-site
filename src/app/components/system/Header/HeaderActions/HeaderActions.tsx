@@ -1,70 +1,51 @@
+// HeaderActions.tsx
 'use client';
 
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { fetchHeaderActions, HeaderButton } from '@/services/headernav.api';
 import styles from './HeaderActions.module.css';
-import { getActiveCampaign } from '../../config/campaignContext';
-
-/**
- * Placeholder auth hook.
- * Replace with Auth0 / real auth when ready.
- */
-function useAuth() {
-  return {
-    isAuthenticated: false,
-    isMember: false,
-  };
-}
 
 export default function HeaderActions() {
-  const { isAuthenticated, isMember } = useAuth();
+  const [buttons, setButtons] = useState<HeaderButton[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
 
-  const campaign = getActiveCampaign();
-  const { label, href, variant } = campaign.cta;
+  useEffect(() => {
+    async function loadActions() {
+      setIsLoading(true);
+      const fetchedButtons = await fetchHeaderActions('ima');
+      setButtons(fetchedButtons);
+      setIsLoading(false);
+    }
+    loadActions();
+  }, []);
 
-  /**
-   * Member-aware overrides
-   * These respect institutional hierarchy:
-   * - Campaign CTA always leads
-   * - Membership access is secondary
-   */
-  const memberHref = isAuthenticated
-    ? '/member/dashboard'
-    : '/membership';
+  if (isLoading) {
+    return <div className={styles.actions} aria-hidden="true" style={{ width: '150px' }} />;
+  }
 
-  const memberLabel = isAuthenticated
-    ? 'Dashboard'
-    : 'Membership';
+  if (buttons.length === 0) {
+    return null; 
+  }
 
   return (
-    <div
-      className={styles.actions}
-      role="navigation"
-      aria-label="Primary actions"
-    >
-      {/* Primary Campaign CTA */}
-      <Link
-        href={href}
-        className={`${styles.actionBtn} ${
-          variant === 'primary'
-            ? styles.primary
-            : styles.secondary
-        }`}
-        aria-label={label}
-      >
-        <span className={styles.label}>{label}</span>
-        <span className={styles.icon} aria-hidden="true">
-          →
-        </span>
-      </Link>
+    <div className={styles.actions} aria-label="Primary actions">
+      {buttons.map((button) => {
+        const variantClass = button.variant === 'primary' ? styles.primary : styles.outline;
+        const targetProps = button.newTab ? { target: '_blank', rel: 'noopener noreferrer' } : {};
 
-      {/* Membership / Member Access */}
-      <Link
-        href={memberHref}
-        className={`${styles.actionBtn} ${styles.member}`}
-        aria-label={memberLabel}
-      >
-        {memberLabel}
-      </Link>
+        return (
+          <Link
+            key={button.id}
+            href={button.url}
+            className={`${styles.btn} ${variantClass}`}
+            aria-label={button.label}
+            {...targetProps}
+          >
+            {button.label}
+          </Link>
+        );
+      })}
     </div>
   );
 }
