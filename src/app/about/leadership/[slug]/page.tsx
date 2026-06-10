@@ -39,6 +39,13 @@ interface SocialLink {
   url?: string | null
 }
 
+interface CommitteeAssignment {
+  id?: string | null
+  position?: string | null
+  committeeName?: string | null
+  committee_name?: string | null
+}
+
 interface TeamMemberSeo {
   title?: string | null
   description?: string | null
@@ -55,6 +62,7 @@ interface TeamMember {
   profileType?: string | null
   roleTitle?: string | null
   department?: string | null
+  committees?: CommitteeAssignment[] | null
   headshot?: MediaAsset | null
   location?: string | null
   shortBio?: string | null
@@ -244,6 +252,19 @@ function getProfileSlug(member: TeamMember): string {
     .replace(/(^-|-$)/g, '')
 }
 
+function getCommitteeName(committee: CommitteeAssignment): string {
+  return cleanText(committee.committeeName || committee.committee_name || '')
+}
+
+function getValidCommittees(member: TeamMember): CommitteeAssignment[] {
+  return (member.committees ?? []).filter((committee) => {
+    const committeeName = getCommitteeName(committee)
+    const position = cleanText(committee.position)
+
+    return Boolean(committeeName || position)
+  })
+}
+
 function renderInlineText(text: string) {
   return text.split(/(\*[^*]+\*)/g).map((part, index) => {
     if (part.startsWith('*') && part.endsWith('*')) {
@@ -283,6 +304,7 @@ export default async function LeadershipDetailPage({ params }: PageProps) {
   const profileType = formatLabel(member.profileType)
   const department = formatLabel(member.department)
   const paragraphs = getParagraphs(member.longBio || member.shortBio)
+  const committees = getValidCommittees(member)
   const { previous, next } = getNeighborMembers(members, slug)
 
   return (
@@ -418,17 +440,29 @@ export default async function LeadershipDetailPage({ params }: PageProps) {
               </div>
             </div>
 
-            <div className={styles.sidebarCard}>
-              <p className={styles.sectionTag}>Role Focus</p>
+            {committees.length > 0 ? (
+              <div className={styles.sidebarCard}>
+                <p className={styles.sectionTag}>Committees</p>
 
-              <div className={styles.focusItem}>
-                <ShieldCheck size={18} aria-hidden="true" />
-                <span>
-                  Guiding IMA’s work across cultural storytelling, media access,
-                  education, arts, film, and community-centered leadership.
-                </span>
+                <div className={styles.contactList}>
+                  {committees.map((committee, index) => {
+                    const committeeName = getCommitteeName(committee)
+                    const position = cleanText(committee.position)
+
+                    return (
+                      <div key={committee.id ?? `${committeeName}-${position}-${index}`}>
+                        <ShieldCheck size={16} aria-hidden="true" />
+                        <span>
+                          {position ? <strong>{position}</strong> : null}
+                          {position && committeeName ? ' — ' : null}
+                          {committeeName}
+                        </span>
+                      </div>
+                    )
+                  })}
+                </div>
               </div>
-            </div>
+            ) : null}
           </aside>
 
           <article className={styles.article}>
