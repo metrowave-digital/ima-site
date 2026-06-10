@@ -2,9 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import {
-  ArrowDown,
   ArrowRight,
-  Award,
   BookOpen,
   Eye,
   Handshake,
@@ -14,6 +12,7 @@ import {
   Sparkles,
   Users,
 } from "lucide-react";
+import Link from 'next/link'
 import styles from "./AboutPage.module.css";
 
 const useReveal = () => {
@@ -28,7 +27,7 @@ const useReveal = () => {
           observer.unobserve(entry.target);
         }
       },
-      { threshold: 0.15 }
+      { threshold: 0.12 },
     );
 
     const el = ref.current;
@@ -76,7 +75,7 @@ const VALUES = [
     title: "Equity & Access",
     icon: Users,
     description:
-      "We believe every community deserves fair access to creative education, professional opportunities, and platforms for expression.",
+      "Every community deserves fair access to creative education, professional opportunities, and platforms for expression.",
   },
   {
     title: "Cultural Stewardship",
@@ -94,31 +93,31 @@ const VALUES = [
     title: "Authentic Representation",
     icon: Eye,
     description:
-      "We center underrepresented voices and support communities in telling their own stories with dignity, truth, and creative freedom.",
+      "We center underrepresented voices and support communities in telling their own stories with dignity and truth.",
   },
   {
     title: "Education & Empowerment",
     icon: Lightbulb,
     description:
-      "We create learning pathways that help youth, emerging creators, and professionals develop the skills, confidence, and leadership needed to succeed.",
+      "We create learning pathways that help youth, emerging creators, and professionals grow in skill and leadership.",
   },
   {
     title: "Collaboration & Partnership",
     icon: Handshake,
     description:
-      "We build meaningful partnerships across communities, industries, institutions, and cultures to expand opportunity and collective impact.",
+      "We build meaningful partnerships across communities, industries, institutions, and cultures.",
   },
   {
     title: "Integrity & Trust",
     icon: ShieldCheck,
     description:
-      "We lead with transparency, accountability, and ethical stewardship in service to our mission and the communities we represent.",
+      "We lead with transparency, accountability, and ethical stewardship in service to our mission.",
   },
   {
     title: "Legacy & Sustainability",
     icon: Layers,
     description:
-      "We invest in programs, people, and cultural infrastructure that create lasting impact for future generations.",
+      "We invest in programs, people, and cultural infrastructure that create lasting impact.",
   },
 ];
 
@@ -149,139 +148,93 @@ const LEADERSHIP = [
 export default function AboutPage() {
   return (
     <main className={styles.container}>
-      {/* HERO */}
-      <section className={styles.hero}>
-        <div className={styles.bgTexture} aria-hidden="true" />
-
+      <section className={styles.hero} aria-labelledby="about-title">
         <div className={styles.heroInner}>
-          <div className={styles.heroGrid}>
-            <Reveal>
-              <div>
-                <span className={styles.pageKicker}>About IMA</span>
-                <h1 className={styles.heroTitle}>
-                  Culture is not a sidebar.
-                  <br />
-                  It is the <span className={styles.textAccent}>story.</span>
-                </h1>
-              </div>
-            </Reveal>
+          <Reveal>
+            <div className={styles.heroCopy}>
+              <span className={styles.pageKicker}>About IMA</span>
 
-            <Reveal delay={150}>
-              <aside className={styles.heroCard}>
-                <div className={styles.cardHeader}>
-                  <span className={styles.statusDot} />
-                  <span className={styles.cardTag}>Institutional Profile</span>
-                </div>
+              <h1 id="about-title" className={styles.heroTitle}>
+                Multicultural media, arts, film, education, and storytelling.
+              </h1>
 
-                <h2 className={styles.heroCardTitle}>
-                  Building a home for multicultural media, arts, film, education,
-                  and storytelling.
-                </h2>
+              <p className={styles.heroLead}>
+                Intercultural Media Alliance empowers underrepresented
+                communities by expanding access to creative training, preserving
+                cultural heritage, celebrating artistic excellence, and building
+                pathways for emerging talent.
+              </p>
 
-                <p className={styles.heroCardText}>
-                  Intercultural Media Alliance exists to expand access, preserve
-                  cultural heritage, celebrate excellence, and create pathways
-                  for emerging talent to thrive.
-                </p>
-
-                <div className={styles.divider} />
-
-                <nav className={styles.sectionMenu} aria-label="About page sections">
-                  {SECTION_LINKS.map((link) => (
-                    <a key={link.href} href={link.href} className={styles.menuLink}>
-                      <span>{link.label}</span>
-                      <ArrowRight size={16} />
-                    </a>
-                  ))}
-                </nav>
-              </aside>
-            </Reveal>
-          </div>
-
-          <Reveal delay={250}>
-            <a href="#our-story" className={styles.scrollCue}>
-              <span>Explore the Alliance</span>
-              <span className={styles.scrollIcon}>
-                <ArrowDown size={18} />
-              </span>
-            </a>
+              <nav className={styles.heroLinks} aria-label="About page sections">
+                {SECTION_LINKS.map((link) => (
+                  <a key={link.href} href={link.href}>
+                    <span>{link.label}</span>
+                    <ArrowRight size={15} aria-hidden="true" />
+                  </a>
+                ))}
+              </nav>
+            </div>
           </Reveal>
         </div>
       </section>
 
-      {/* OUR STORY */}
       <section id="our-story" className={styles.story}>
-        <div className={styles.storyInner}>
-          <div className={styles.storyGrid}>
+        <div className={styles.sectionInner}>
+          <div className={styles.splitSection}>
             <Reveal>
-              <div className={styles.storyMedia}>
-                <div className={styles.storyImagePanel}>
-                  <span className={styles.imageLabel}>Media</span>
-                  <span className={styles.imageLabel}>Arts</span>
-                  <span className={styles.imageLabel}>Film</span>
-                  <span className={styles.imageLabel}>Culture</span>
-                </div>
-
-                <div className={styles.storyBadge}>
-                  <Award size={42} />
-                </div>
+              <div>
+                <span className={styles.sectionTag}>Our Story</span>
+                <h2 className={styles.sectionTitle}>
+                  A cultural institution for creators, communities, and stories
+                  too often left outside the frame.
+                </h2>
               </div>
             </Reveal>
 
-            <Reveal delay={150}>
-              <div className={styles.storyContent}>
-                <span className={styles.sectionTag}>Our Story</span>
+            <Reveal delay={120}>
+              <div className={styles.bodyText}>
+                <p>
+                  Intercultural Media Alliance was formed to recognize,
+                  preserve, and advance the creative power of multicultural
+                  communities. Our work sits at the intersection of media, arts,
+                  film, education, and cultural storytelling.
+                </p>
 
-                <h2 className={styles.sectionTitle}>
-                  A cultural institution for the creators, communities, and
-                  stories too often left outside the frame.
-                </h2>
+                <p>
+                  We believe creative expression is more than entertainment. It
+                  is memory, identity, opportunity, imagination, and legacy.
+                  Through programs, public events, education, and cultural
+                  initiatives, IMA helps underrepresented communities gain access
+                  to the tools, platforms, and professional pathways needed to
+                  lead.
+                </p>
 
-                <div className={styles.bodyText}>
-                  <p>
-                    Intercultural Media Alliance was formed to recognize,
-                    preserve, and advance the creative power of multicultural
-                    communities. Our work sits at the intersection of media,
-                    arts, film, education, and cultural storytelling.
-                  </p>
-
-                  <p>
-                    We believe creative expression is more than entertainment.
-                    It is memory, identity, opportunity, resistance, imagination,
-                    and legacy. Through programs, public events, education, and
-                    cultural initiatives, IMA helps underrepresented communities
-                    gain access to the tools, platforms, and professional
-                    pathways needed to lead.
-                  </p>
-
-                  <p>
-                    Our story is still being written — by artists, educators,
-                    filmmakers, storytellers, cultural workers, students,
-                    partners, and communities who believe the future of media
-                    must be more inclusive, more imaginative, and more just.
-                  </p>
-                </div>
+                <p>
+                  Our story is still being written by artists, educators,
+                  filmmakers, storytellers, cultural workers, students,
+                  partners, and communities who believe the future of media must
+                  be more inclusive, imaginative, and just.
+                </p>
               </div>
             </Reveal>
           </div>
         </div>
       </section>
 
-      {/* MISSION & VISION */}
       <section id="mission-vision" className={styles.missionVision}>
-        <div className={styles.missionInner}>
+        <div className={styles.sectionInner}>
           <Reveal>
             <div className={styles.sectionIntro}>
               <span className={styles.sectionTag}>Mission & Vision</span>
-              <h2 className={styles.largeTitle}>
-                We preserve the past, honor the present, and build the creative
-                future.
+              <h2 className={styles.sectionTitle}>
+                Preserving the past, honoring the present, and building the
+                creative future.
               </h2>
             </div>
           </Reveal>
 
-          <div className={styles.missionGrid}>
-            <Reveal delay={100}>
+          <div className={styles.statementGrid}>
+            <Reveal delay={80}>
               <article className={styles.statementCard}>
                 <span className={styles.statementNumber}>01</span>
                 <h3>Mission</h3>
@@ -296,7 +249,7 @@ export default function AboutPage() {
               </article>
             </Reveal>
 
-            <Reveal delay={200}>
+            <Reveal delay={160}>
               <article className={styles.statementCard}>
                 <span className={styles.statementNumber}>02</span>
                 <h3>Vision</h3>
@@ -312,59 +265,36 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* MARQUEE */}
-      <section className={styles.marqueeSection} aria-hidden="true">
-        <div className={styles.marqueeContainer}>
-          {[1, 2, 3, 4, 5, 6].map((item) => (
-            <div key={item} className={styles.marqueeItem}>
-              <span>Equity</span>
-              <div className={styles.marqueeCircle} />
-              <span>Culture</span>
-              <span>Storytelling</span>
-              <div className={styles.marqueeLine} />
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* VALUES */}
       <section id="values" className={styles.values}>
-        <div className={styles.valuesInner}>
-          <div className={styles.valuesHeader}>
-            <Reveal>
-              <div>
-                <span className={styles.sectionTag}>Values</span>
-                <h2 className={styles.sectionTitle}>
-                  The principles that shape how we serve, build, and lead.
-                </h2>
-              </div>
-            </Reveal>
-
-            <Reveal delay={100}>
-              <p className={styles.valuesLead}>
-                These values guide IMA’s programs, partnerships, public
-                platforms, and institutional decisions.
-              </p>
-            </Reveal>
-          </div>
+        <div className={styles.sectionInner}>
+          <Reveal>
+            <div className={styles.sectionIntro}>
+              <span className={styles.sectionTag}>Values</span>
+              <h2 className={styles.sectionTitle}>
+                The principles that shape how we serve, build, and lead.
+              </h2>
+            </div>
+          </Reveal>
 
           <div className={styles.valuesGrid}>
             {VALUES.map((value, index) => {
               const Icon = value.icon;
 
               return (
-                <Reveal key={value.title} delay={index * 80}>
+                <Reveal key={value.title} delay={index * 55}>
                   <article className={styles.valueCard}>
-                    <div className={styles.valueIcon}>
-                      <Icon size={22} />
+                    <div className={styles.valueIcon} aria-hidden="true">
+                      <Icon size={21} />
                     </div>
 
-                    <span className={styles.valueNumber}>
-                      [{String(index + 1).padStart(2, "0")}]
-                    </span>
+                    <div>
+                      <span className={styles.valueNumber}>
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
 
-                    <h3>{value.title}</h3>
-                    <p>{value.description}</p>
+                      <h3>{value.title}</h3>
+                      <p>{value.description}</p>
+                    </div>
                   </article>
                 </Reveal>
               );
@@ -373,30 +303,21 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* LEADERSHIP */}
       <section id="leadership" className={styles.leadership}>
-        <div className={styles.leadershipInner}>
+        <div className={styles.sectionInner}>
           <Reveal>
-            <div className={styles.leadershipTop}>
-              <div>
-                <span className={styles.sectionTag}>Leadership</span>
-                <h2 className={styles.largeTitle}>
-                  Stewarding the mission with vision, accountability, and
-                  cultural care.
-                </h2>
-              </div>
-
-              <p>
-                IMA’s leadership model brings together executive direction,
-                board governance, creative expertise, and community partnership
-                to support long-term institutional impact.
-              </p>
+            <div className={styles.sectionIntro}>
+              <span className={styles.sectionTag}>Leadership</span>
+              <h2 className={styles.sectionTitle}>
+                Stewarding the mission with vision, accountability, and cultural
+                care.
+              </h2>
             </div>
           </Reveal>
 
           <div className={styles.leadershipGrid}>
             {LEADERSHIP.map((leader, index) => (
-              <Reveal key={leader.title} delay={index * 120}>
+              <Reveal key={leader.title} delay={index * 100}>
                 <article className={styles.leaderCard}>
                   <span className={styles.leaderEyebrow}>{leader.eyebrow}</span>
                   <h3>{leader.title}</h3>
@@ -406,12 +327,18 @@ export default function AboutPage() {
               </Reveal>
             ))}
           </div>
+
+          <Reveal delay={200}>
+            <Link href="/about/leadership" className={styles.ctaButton}>
+  Meet Our Leadership
+  <ArrowRight size={16} aria-hidden="true" />
+</Link>
+          </Reveal>
         </div>
       </section>
 
-      {/* CTA */}
       <section className={styles.cta}>
-        <div className={styles.ctaInner}>
+        <div className={styles.sectionInner}>
           <Reveal>
             <div className={styles.ctaBox}>
               <div>
@@ -428,7 +355,7 @@ export default function AboutPage() {
 
               <a href="/contact" className={styles.ctaButton}>
                 <span>Connect With Us</span>
-                <ArrowRight size={18} />
+                <ArrowRight size={18} aria-hidden="true" />
               </a>
             </div>
           </Reveal>

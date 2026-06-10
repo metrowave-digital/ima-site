@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import {
-  ArrowDown,
   ArrowRight,
   ShieldCheck,
   Sparkles,
@@ -73,25 +72,6 @@ interface Principle {
   body: string
   icon: LucideIcon
 }
-
-const sectionLinks = [
-  {
-    label: 'Our Story',
-    href: '/about#our-story',
-  },
-  {
-    label: 'Mission & Vision',
-    href: '/about#mission-vision',
-  },
-  {
-    label: 'Values',
-    href: '/about#values',
-  },
-  {
-    label: 'Leadership',
-    href: '/about/leadership',
-  },
-]
 
 const principles: Principle[] = [
   {
@@ -208,29 +188,6 @@ function getProfileSlug(member: TeamMember): string {
 export default async function LeadershipPage() {
   const members = await getLeadershipMembers()
 
-  const departmentCount = new Set(
-    members.map((member) => member.department).filter(Boolean),
-  ).size
-
-  const boardCount = members.filter(
-    (member) => member.profileType === 'board-member',
-  ).length
-
-  const stats = [
-    {
-      value: members.length.toString().padStart(2, '0'),
-      label: members.length === 1 ? 'Leader Listed' : 'Leaders Listed',
-    },
-    {
-      value: departmentCount.toString().padStart(2, '0'),
-      label: departmentCount === 1 ? 'Department' : 'Departments',
-    },
-    {
-      value: boardCount.toString().padStart(2, '0'),
-      label: boardCount === 1 ? 'Board Member' : 'Board Members',
-    },
-  ]
-
   return (
     <main className={styles.page}>
       <section className={styles.hero} aria-labelledby="leadership-title">
@@ -245,68 +202,24 @@ export default async function LeadershipPage() {
             <span>Leadership</span>
           </nav>
 
-          <div className={styles.heroGrid}>
-            <div className={styles.heroCopy}>
-              <p className={styles.pageKicker}>IMA Leadership</p>
+          <div className={styles.heroShell}>
+            <p className={styles.pageKicker}>IMA Leadership</p>
 
-              <h1 id="leadership-title" className={styles.heroTitle}>
-                The people guiding our{' '}
-                <span className={styles.textAccent}>creative future.</span>
-              </h1>
+            <h1 id="leadership-title" className={styles.heroTitle}>
+              Leadership
+            </h1>
 
-              <p className={styles.heroLead}>
-                Meet the leaders helping the Intercultural Media Alliance expand
-                access to media, arts, film, education, and cultural
-                storytelling for communities too often left outside the frame.
-              </p>
+            <p className={styles.heroLead}>
+              Meet the leaders guiding Intercultural Media Alliance’s work in
+              media, arts, film, education, and cultural storytelling.
+            </p>
 
-              <div className={styles.statsGrid} aria-label="Leadership stats">
-                {stats.map((stat) => (
-                  <div className={styles.statCard} key={stat.label}>
-                    <strong>{stat.value}</strong>
-                    <span>{stat.label}</span>
-                  </div>
-                ))}
-              </div>
-
-              <a className={styles.scrollCue} href="#leadership-roster">
-                <span className={styles.scrollIcon}>
-                  <ArrowDown size={18} aria-hidden="true" />
-                </span>
+            <div className={styles.heroActions}>
+              <a className={styles.heroButton} href="#leadership-roster">
                 View Leadership
+                <ArrowRight size={16} aria-hidden="true" />
               </a>
             </div>
-
-            <aside className={styles.heroCard} aria-label="About page menu">
-              <div className={styles.cardHeader}>
-                <span className={styles.statusDot} aria-hidden="true" />
-                <span className={styles.cardTag}>About IMA</span>
-              </div>
-
-              <h2 className={styles.heroCardTitle}>
-                Explore the foundation behind the work.
-              </h2>
-
-              <p className={styles.heroCardText}>
-                Move through the story, mission, values, and leadership that
-                shape IMA’s commitment to culture, creativity, and access.
-              </p>
-
-              <div className={styles.divider} />
-
-              <div className={styles.sectionMenu}>
-                {sectionLinks.map((item) => (
-                  <Link
-                    href={item.href}
-                    className={styles.menuLink}
-                    key={item.label}
-                  >
-                    <span>{item.label}</span>
-                    <ArrowRight size={16} aria-hidden="true" />
-                  </Link>
-                ))}
-              </div>
-            </aside>
           </div>
         </div>
       </section>
@@ -314,7 +227,7 @@ export default async function LeadershipPage() {
       <section className={styles.principles} aria-labelledby="principles-title">
         <div className={styles.sectionInner}>
           <div className={styles.sectionIntro}>
-            <p className={styles.sectionTag}>Leadership Standard</p>
+            <p className={styles.sectionTag}>Our Leadership Standard</p>
             <h2 id="principles-title" className={styles.sectionTitle}>
               Leadership rooted in culture, accountability, and imagination.
             </h2>
@@ -351,16 +264,11 @@ export default async function LeadershipPage() {
         <div className={styles.leadershipInner}>
           <div className={styles.leadershipTop}>
             <div>
-              <p className={styles.sectionTag}>Leadership Roster</p>
+              <p className={styles.sectionTag}>Board of Directors</p>
               <h2 id="roster-title" className={styles.sectionTitle}>
                 Meet the leaders carrying the mission forward.
               </h2>
             </div>
-
-            <p>
-              Leadership profiles are ordered by their display order in Payload
-              CMS, from lowest number to highest number.
-            </p>
           </div>
 
           {members.length > 0 ? (
@@ -453,7 +361,7 @@ export default async function LeadershipPage() {
               </p>
             </div>
 
-            <a className={styles.ctaButton} href="mailto:info@imanational.org">
+            <a className={styles.ctaButton} href="mailto:team@imanational.org">
               Start a Conversation
               <ArrowRight size={16} aria-hidden="true" />
             </a>
